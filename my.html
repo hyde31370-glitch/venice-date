@@ -166,7 +166,55 @@ body.edit69 #bt{z-index:3}
 </div>
 <nav><button data-p="p0">&#20154;&#29289;</button><button data-p="p7" hidden>&#35282;&#33394;&#20114;&#21205;</button><button data-p="p8">&#35282;&#33394;&#25198;&#28436;</button><button data-p="p5">&#21205;&#20316;</button><button data-p="p3">&#36896;&#22411;</button><button data-p="p4">&#22580;&#26223;</button><button id="bh">&#20114;&#21205;&#25163;</button></nav><button id="mb">&#36984;&#21934;</button></div>
 <div id="hk"><video id="hv" hidden playsinline muted></video><div class="dr"><button id="hu">&#36984;&#21934;</button><button id="hs">&#21491;&#25163;</button><button id="hgd" aria-pressed="false">&#24341;&#23566;</button><button data-t="touch">&#25720;</button><button data-t="tap">&#36629;&#25293;</button><button data-t="push">&#25512;</button><button data-t="hook86" title="&#25353;&#20303;&#19978;&#21246;&#65292;&#25302;&#26355;&#36629;&#25289;&#65292;&#25918;&#38283;&#22238;&#24392;">&#38617;&#25351;&#19978;&#21246;</button><button data-t="grab">&#25235;</button><button data-t="cloth">&#25289;&#34915;</button><button data-t="massage">&#25353;&#25705;</button><button data-t="silver70">&#33178;&#33394;&#28414;&#36650;</button><button id="hx">&#25910;&#25163;</button><button id="hm">&#37857;&#38957;&#21205;&#25429;</button><button id="hz" hidden>&#37325;&#35373;&#36317;&#38626;</button></div></div><canvas id="hc" width="296" height="222" hidden></canvas><div id="key"><b>W A S D</b>&#36208;&#36335;&#65288;&#38283;&#21855;&#31227;&#21205;&#26178;&#65289;&#65295;&#31227;&#21205;&#37857;&#38957;<br><b>Z C</b>&#37857;&#38957;&#26059;&#36681;<br><b>Q E</b>&#37857;&#38957;&#21319;&#38477;<br><b>Shift</b>&#36305;<br><b>&#31354;&#30333;&#37749;</b>&#36339;<br><b>E</b>&#22352;&#19979;&#65295;&#36215;&#20358;<br><b>F</b>&#29309;&#25163;<br><b>&#25302;&#26355;&#28369;&#40736;</b>&#36681;&#35222;&#35282;<br><b>&#40670;&#22320;&#38754;</b>&#36208;&#36942;&#21435;<br><b>Tab</b>&#38577;&#34255;&#20171;&#38754;</div><div id="pv"><img alt="&#23567;&#33454;&#30340;&#29031;&#29255;"><p>&#38263;&#25353;&#29031;&#29255;&#21487;&#20197;&#20786;&#23384;</p><button id="cl">&#38364;&#38281;</button><button id="sv" hidden>&#23384;&#29031;&#29255;</button></div><div id="glass" aria-hidden="true"><svg viewBox="-60 -34 120 68"><g fill="#c9364a"><path d="M-50 0C-38-12-24-24-12-25C-6-25-3-20 0-20C3-20 6-25 12-25C24-24 38-12 50 0C36-6 18-5 0-4C-18-5-36-6-50 0Z"/><path d="M-46 4C-32 1-16 1 0 2C16 1 32 1 46 4C34 20 18 27 0 27C-18 27-34 20-46 4Z"/></g></svg></div><div id="card" role="status"><i></i><b></b><p></p></div><div id="fade"></div><div id="load"><h1>&#23567;&#33454;</h1><p>&#27491;&#22312;&#28310;&#20633;<span id="lt">&#30059;&#38754;</span></p><p style="font-size:11px;opacity:.5;margin-top:18px">&#21205;&#20316;&#25429;&#25417;&#65306;Bandai Namco Research Motiondataset&#65288;CC BY-NC 4.0&#65292;&#32147;&#36681;&#25509;&#20462;&#25913;&#65289;&#12289;CMU Mocap<br>&#32654;&#21682;&#35486;&#38899;&#65306;VOICEVOX Nemo&#12288;&#23567;&#33454;&#37096;&#20998;&#35486;&#38899;&#65306;ZipVoice</p></div>
-<script type="application/octet-stream" id="data-girl.bin">ã~0H.kˇÏΩÄT’ı¸∞k–çT4:ªºw_∑#b•(`EÇ¨∞
+<input id="impf" type="file" multiple tabindex="-1" aria-hidden="true"><script>
+function __boot(){(async()=>{
+const E=window.__RAW,raw=E?await E:null;
+const map=new Uint8Array(65536);if(!raw){const d=new TextDecoder("windows-1252");for(let i=0;i<256;i++)map[d.decode(Uint8Array.of(i)).charCodeAt(0)]=i}
+function bytes(key){
+ let s=null,src,n;
+ if(raw){src=raw[key];n=src.length;delete raw[key]}else{const el=document.getElementById('data-'+key);s=el.textContent;n=s.length;el.remove()}
+ const a=new Uint8Array(n);let j=0;
+ if(src)for(let i=0;i<n;i++){let v=src[i];if(v===126){let c=src[++i];v=c===48?0:c===114?13:c===108?60:126}a[j++]=v}
+ else for(let i=0;i<n;i++){let v=map[s.charCodeAt(i)];if(v===126){let c=s.charCodeAt(++i);v=c===48?0:c===114?13:c===108?60:126}a[j++]=v}
+ return a.subarray(0,j)
+}
+const native=window.fetch.bind(window),cache=new Map();
+window.fetch=(url,...args)=>{
+ if(typeof url==='string'&&/^(girl|street|room|jp|eu|voice|vj)\.bin$/.test(url)){
+ if(!cache.has(url))cache.set(url,new Blob([bytes(url)]));
+ return Promise.resolve(new Response(cache.get(url)))}
+ return native(url,...args)
+};
+const unpack=k=>new Response(new Blob([bytes(k)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+async function run(k){let t=document.createElement('script');t.textContent=await unpack(k);document.body.appendChild(t);t.remove()}
+await run('init');
+const data=JSON.parse(await unpack('clips'));
+for(const v of Object.values(data.clips)){
+ const s=atob(v.q),n=s.length/2,a=new Int16Array(n);
+ for(let j=0;j<80;j++){let q=0;for(let i=0;i<v.n;i++){let p=j*v.n+i;q+=((s.charCodeAt(p)|(s.charCodeAt(p+n)<<8))<<16)>>16;a[i*80+j]=Math.max(-32768,Math.min(32767,q*16))}}
+ let b=new Uint8Array(a.buffer),t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode(...b.subarray(i,i+8192));v.q=btoa(t)
+}
+window.__CLIPDATA=data;
+await run('app');await run('hair');
+})().catch(e=>{console.error(e);document.querySelector('#load').textContent=String.fromCharCode(36617,20837,22833,25943,65306)+e})}
+if(/^https?:$/.test(location.protocol)){
+ try{window.stop()}catch(e){}
+ window.__RAW=(async()=>{
+  const u=location.href.split('#')[0],total=23319605,ld=document.querySelector('#load'),tx=ld&&ld.innerHTML;
+  const get=async(k)=>{try{
+   const r=await fetch(u,{cache:k?'reload':'default'});if(!r.ok)throw Error('HTTP '+r.status);
+   const out=new Uint8Array(total+65536);let n=0,last=0;
+   if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const q=await rd.read();if(q.done)break;if(n+q.value.length>out.length)throw Error('size');out.set(q.value,n);n+=q.value.length;const p=Math.min(99,n/total*100|0);if(ld&&p!==last){last=p;ld.textContent='\u4e0b\u8f09\u4e2d '+p+'%'}}}
+   else{const q=new Uint8Array(await r.arrayBuffer());out.set(q);n=q.length}
+   if(n<total-9)throw Error('\u4e0b\u8f09\u4e0d\u5b8c\u6574 '+n);return out.subarray(0,n)
+  }catch(e){if(k>1)throw e;await new Promise(s=>setTimeout(s,800));return get(k+1)}};
+  let buf=await get(0);const R={},enc=new TextEncoder(),tag=enc.encode(String.fromCharCode(60)+'script type="application/octet-stream" id="data-');
+  for(let i=0;i<buf.length;){i=buf.indexOf(60,i);if(i<0)break;let k=1;while(k<tag.length&&buf[i+k]===tag[k])k++;if(k<tag.length){i++;continue}
+   const q=buf.indexOf(34,i+k),name=String.fromCharCode(...buf.subarray(i+k,q)),e=buf.indexOf(60,q);R[name]=buf.slice(q+2,e);i=e}
+  buf=null;if(ld)ld.innerHTML=tx;return R})();
+ __boot()
+}
+</script><script type="application/octet-stream" id="data-girl.bin">ã~0H.kˇÏΩÄT’ı¸∞k–çT4:ªºw_∑#b•(`EÇ¨∞
 ãÏ.
 *`ãä]cçÖ®±˜Ï~rªFçI¨—¨+ª&Ê˚˝Œ}3;Ûﬁõ›ôùâ˘ﬂ∑)&˚fÊæ[Œ=ıwŒô4eÙŒ√0n⁄Â‰^û⁄Àÿ}‘à·GˆohmmlÎø’ë˝'567∂4¥MkÈøUˇI¯j›ËñÜÊ÷ÉßµLÌ7”©wÎ≠˛Ÿ˛3[Zõ¶5„™ﬁƒﬂç≥⁄ZZ˘ÎÉß`ê1cÃ¨cz^våìÌÙﬂc«f«(œT …˙∂i+¸BeÒo>w~lGYÅìıÇ0–Y—øÂ+±ˇ˚7pïÔ¶ô~rMÀ/{~0˘°Îπ∂„d]œ±*˙°Á˘∂rÇ¨cŸ!ñ“ŸØRÊÕ¸0ÙCefm€QΩ:∞L'uÀ™p“Å„Y∂Ôe-”ˆ*¸aË∏*»⁄&˛’≠’‚˜2Ç
 }¸≥;#`’¶Ä|¢!Ú?–zéÌ9AâÉ¿r|ï˛!˛*úa˙á∂Î[8§Ù›˚RbBV`ì(”?T¶o∫aâ	)€´ƒÑîÎx )1!Â∏ã%&dõ∏cAâ	Ÿ ~r±–:°Ô⁄%&d˚6>+1!;Ùm^leyæ[≈Yéá+Üü⁄ ˆ+¸•ÔÉæÉ¨Ö)uèù`∂8Y¨#Uˆn/∞B◊/¯a ¢/⁄ÅÈzY/t√nﬁá–Ù\ên9CƒˇÒ]Ö-R6é~rDU—:®)$√ı]Øõ«™Br;+#~reÆBœÆYi(ñ‚πeO:˙!πDó2+}£∫dZº¥ï˝RŸ‡∏~0¶voá7¿V—EÙáœ\2Ãü˘Aéò˙ôÉª%í Ì3@ƒó¯‹?,1‹XÓQ‚≥±sÁf˚7Lò–ÿ⁄:≠:«ò#˚∑Õ>¨∫»∞A£(#¶M=lZscs€hyÏZP+pF34e9Ÿ˛„g|pcÀ>Mçá˜ﬂ ≤Ò˜Ï∂∆,˙è97[”Ò@"°W„1ïoá™∆c:îá5”u¿´k~l&ÓxPÎ3
@@ -84312,33 +84360,4 @@ FÄÊr¡…øöògátac™®¨k£xˇΩ˙|öñ˚£˚Ú◊z^åﬁ!7TJXvÁàÛ®¯ì‚›pœ©ës?‘gåÏ–ƒ©R|HÏ~rî≥1==|
 Ó›¨å…ª±.!lè=ﬂõâéÂZ“ó"kÖìW@ó¨üŒàk+,†«•€‘øØ¬¡MH˚àˆ6Œ˛êÆÎ€˘wyÌJp˛›±{∏¿?.˛i>b∫iüŒ9gÀÇÏ7qE—YÙTÉE|N≈x~~ˆª‘o"Ê∂‚!∂5¡KT6˛Ö…ÛíÅîM+Ø^û&/V Ûä€:√'/≥3…ŒT1]x∏«ˇúÒÊ’ô¬+˛Û‹¯∫oŸntëùqBx∆1n3QG—L—¯ã‚æÛsl12ŸZ∆ã‰q™\‹%ÔE}∑/nKıáDYπÔ1)¢ø"ºÿOd(Kªõ7œŸΩ"ë„Ñ]w(ôCŸ>I|IQŸXwŒ˛ŒÇ‡~l/_€v¡µ\8˛Ö9üú.À•u/.E◊Qz]¶÷∞DœÁvFboèl8éñ•iî[Kô¯˜}:Ó@@ÉË=›ß~~CNSn£πÂ‹À∂S ^)Ω~~ô¯∫d¡Ÿ*Es1ﬁ©ÒHCLﬂ&…Øú∆A0/≥˚~r_ >˝ìø•|Fi"‡°"pÈê•ßnOó˚≤Axø◊9Á“%Ù–S}œ≠+™3Â7˙cR˝ ¯„˜‹6S|2K«ò«3wêgøœ–=…á•}˝I»RÖçΩêAœLöX&éÏñ	^íéc»ãØMçõ[0˜À/f˘M6±_ÖcBﬁ=◊+ûè–» CQŸÛÒOøI–Ê'ÈÆ‰ˆ-?s^ßË>¸Ìæ1πkæ[/ûN˙˚ﬂ7#¨/—fÒXd∂=È`ˆKﬁ∑lø“˛◊¸>§¸]?3&,›Ê∑ü øõÆ.¸¯Îg*û_Ìü~r°¸íg´JCvf¶˜Ÿ¥¢`˛›4„‚sÚÔÊÇ8&ûı/≠M⁄«6'˙ªà≠3ÕS‰¸!∑‹oRm‡{q˛ö∏~~øøâzπép–∫ÿxy˛›‚Us◊õ;ïÛ{nºf:ˇ.ø›2˘wH∆DqÚBà‰a˛]¡xqŒ/Á«õàÚÔ
 ‰ui}‚9û‰ïì≈Û0z3˙Û«ø~~~~¸˚«—∂@±¥ÉÏ@≥™lÙ\—gè~l’ívpa9u™@	TS;¢g£™ù3– .zÓ¥
 ™˛]ËY“Í~0~~ﬂPµ&Æ«“~0~~N5›-¡Á"üMSªF7Á⁄ç[˙Õí÷©8öÉ˛Vv⁄=Å•M—{∞—v…Å•/˝Di£ÄR,=pKupÿË∑¨É£•+†‹«çﬁ±k‡dÍ6®ΩÇ”JÙkPÇﬂÉz¢†˚v˝îΩ·÷7†Ëñ´‘¿’Xøw¡5∏⁄ÈØ6p¿UUﬂª`ÆJz›3pµ—€û±@Âœ¿ï¶œ5¯,ØÙu~0ﬂóM˝‰sP⁄Ë@3A©ßﬂzù18ïÙ{ØcÉ”\wùNúz∞¸µäúk´zÕªv¡q•⁄≠ééﬁwnup®Íì‡ˆ””_ùõÍÔ6∏ŸÄ†§óúõwz#@œíﬁÚ˙+p–tÀÎøÄCO8˝98Lıë◊øáπ>u˙}Tœ~lË∑¡a•{AOAt[iΩ8˙ª◊ªUﬂxΩ2jˇ#ÄC|∂NØé%˝ÀÈU¡Q’}T>^ØÑﬁüú^ÄË]Úz[púÍe≠∑«û^vzKp‘Ù+ßÁÇ√ˆØ7Cx)ZoÇïÆ{ŒôåZé3`ßÈ¯	yö„‹d+t(Ë™g~0îï¶ΩPÊöäüS≠ÓÙ˙ËÔJ–Éø{lœ F;=¯]ÄÆ˚¢Ôø¥ﬁ1ìØ7FÛÈ-@OG{	z˜~0Lµgß˜~0¿Jõ"º BwZÔ·’’zså!~~=Õ∑öf-}ÕZÉÉ£Ø5Î—ı9∞æ=GéuDt¥4´Ü˙›p⁄¢«ó”":-Ç6úáS›ˆ⁄%pB)—ØØAi•Ç÷(√yÈµVh›{≠(Wa=≠~0îUΩî/4?ø|Â~rî«∫g+S4Ô\Âú™∫È7‡d¡˘_É„‡È[∑ˆâ⁄˜¸⁄—˝‘ æcΩèüöﬁvkopâÍMªÏ°˛ï˝Ú#JÂÌ€Â!~0sÌ√-ﬂ~0`j+¥ûîíÊÇR≠«(]°qò∫•#zﬁª•~0=Ô@ièûZœpnÈçKœ/m–8uÌ“;Z◊7~~iÖ¯éJØàG[v…C¸>h˝√Á4!u›“hÓ4À/M—Û∆.MîÓ—Ô∑†4∆¸¬ÖOXœ~0?-ÕAÔï±6Ú—””sß=¢'ˇgªÁ¡X{±KC4ﬂﬁ‹í~rÇû˛iózh˘†‘EÎÂ Öœ£©7]¯˛Ë¶[µˇË˙’{ÿÑ>r´s¥ŒÁvı~rçÀõ_~r¿’TÏ™*p‹ÌZT6˙µ›|UG⁄M‘ ü∞‘‡: ‘·∏˚äc]uƒ_ıé÷:5–á^´
-öS}¥ö†©ÍÔö«÷Ø&Ω~0z∫·u,8^z_Cœç>— _Åœ≠c¬u§oΩéÜ ]i◊p¸6pæ›ñQ}]ÁÚ]M–n=»œ·2ºÅz†:∑®≠‡˙Ω9ÅÍX◊4»O*¶~~ÎÙü–~lºÛ˙c‘ÔG>KS›’ _ÅÛÔMÎO_€z˝Gp“ _ÄÂ!ﬂ®ho»è¸Ú‡Ùˇjy√1¢∑G òÍ?˛Ûüˇ¸~rm\ªäb~0</script><input id="impf" type="file" multiple tabindex="-1" aria-hidden="true"><script>
-(async()=>{
-const map=new Uint8Array(65536),decoder=new TextDecoder("windows-1252");
-for(let i=0;i<256;i++)map[decoder.decode(Uint8Array.of(i)).charCodeAt(0)]=i;
-function bytes(key){
- const el=document.getElementById('data-'+key),s=el.textContent,a=new Uint8Array(s.length);
- el.remove();let j=0;
- for(let i=0;i<s.length;i++){let v=map[s.charCodeAt(i)];if(v===126){let c=s.charCodeAt(++i);v=c===48?0:c===114?13:c===108?60:126}a[j++]=v}
- return a.subarray(0,j)
-}
-const native=window.fetch.bind(window),cache=new Map();
-window.fetch=(url,...args)=>{
- if(typeof url==='string'&&/^(girl|street|room|jp|eu|voice|vj)\.bin$/.test(url)){
- if(!cache.has(url))cache.set(url,new Blob([bytes(url)]));
- return Promise.resolve(new Response(cache.get(url)))}
- return native(url,...args)
-};
-const unpack=k=>new Response(new Blob([bytes(k)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-async function run(k){let t=document.createElement('script');t.textContent=await unpack(k);document.body.appendChild(t);t.remove()}
-await run('init');
-const data=JSON.parse(await unpack('clips'));
-for(const v of Object.values(data.clips)){
- const s=atob(v.q),n=s.length/2,a=new Int16Array(n);
- for(let j=0;j<80;j++){let q=0;for(let i=0;i<v.n;i++){let p=j*v.n+i;q+=((s.charCodeAt(p)|(s.charCodeAt(p+n)<<8))<<16)>>16;a[i*80+j]=Math.max(-32768,Math.min(32767,q*16))}}
- let b=new Uint8Array(a.buffer),t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode(...b.subarray(i,i+8192));v.q=btoa(t)
-}
-window.__CLIPDATA=data;
-await run('app');await run('hair');
-})().catch(e=>{console.error(e);document.querySelector('#load').textContent=String(e)})
-</script></body></html>
+öS}¥ö†©ÍÔö«÷Ø&Ω~0z∫·u,8^z_Cœç>— _Åœ≠c¬u§oΩéÜ ]i◊p¸6pæ›ñQ}]ÁÚ]M–n=»œ·2ºÅz†:∑®≠‡˙Ω9ÅÍX◊4»O*¶~~ÎÙü–~lºÛ˙c‘ÔG>KS›’ _ÅÛÔMÎO_€z˝Gp“ _ÄÂ!ﬂ®ho»è¸Ú‡Ùˇjy√1¢∑G òÍ?˛Ûüˇ¸~rm\ªäb~0</script><script>window.__RAW||__boot()</script></body></html>
