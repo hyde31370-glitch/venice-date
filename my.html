@@ -200,7 +200,7 @@ await run('app');await run('hair');
 if(/^https?:$/.test(location.protocol)){
  try{window.stop()}catch(e){}
  window.__RAW=(async()=>{
-  const u=location.href.split('#')[0],total=24709953,ld=document.querySelector('#load'),tx=ld&&ld.innerHTML;
+  const u=location.href.split('#')[0],total=24775764,ld=document.querySelector('#load'),tx=ld&&ld.innerHTML;
   const get=async(k)=>{try{
    const r=await fetch(u,{cache:k?'reload':'default'});if(!r.ok)throw Error('HTTP '+r.status);
    const out=new Uint8Array(total+65536);let n=0,last=0;
